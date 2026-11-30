@@ -41,10 +41,8 @@ function M.setup(plugins)
       local kind = args.data.kind
       if kind ~= 'update' then return end
 
-      local plugin_name = spec.name
-
-      for _, plugin in ipairs(pack_defs) do
-        if plugin.name == plugin_name then
+      for _, plugin in ipairs(plugins) do
+        if plugin_name(plugin) == spec.name then
           if plugin.disable then return end
 
           if plugin.install then
@@ -55,7 +53,7 @@ function M.setup(plugins)
         end
       end
 
-      vim.notify('Plugin ' .. plugin_name .. ' was updated but not found in plugin list', vim.log.levels.ERROR)
+      vim.notify('Plugin ' .. spec.name .. ' was updated but not found in plugin list', vim.log.levels.ERROR)
     end })
   end)
 
