@@ -3,19 +3,19 @@ local M = {}
 local util = require'jg.util'
 local augroup = util.augroup
 
+local function plugin_name(plugin)
+  if plugin.name then return plugin.name end
+
+  local parts = vim.split(plugin.src, '/')
+  return parts[#parts]
+end
+
 function M.setup(plugins)
   local pack_defs = {}
 
   for _, plugin in ipairs(plugins) do
     if not plugin.disable then
-      local pack_def = { src = plugin.src }
-
-      if not plugin.name then
-        local parts = vim.split(plugin.src, '/')
-        pack_def.name = parts[#parts]
-      else
-        pack_def.name = plugin.name
-      end
+      local pack_def = { src = plugin.src, name = plugin_name(plugin) }
 
       if plugin.version then
         pack_def.version = plugin.version
