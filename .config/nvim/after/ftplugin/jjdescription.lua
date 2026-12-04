@@ -1,4 +1,4 @@
-vim.o.cursorline = false
+vim.wo.cursorline = false
 
 -- Fold diffs
 vim.wo.foldmethod = "expr"
