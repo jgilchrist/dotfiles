@@ -39,7 +39,8 @@ M.treesitter_parsers = {
 }
 
 M.treesitter_filetypes = {
-  'c_sharp',
+  'cs',
+  'jjdescription',
   'lua',
   'markdown',
   'python',
