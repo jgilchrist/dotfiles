@@ -11,13 +11,9 @@ local function cb(repo) return 'https://codeberg.org/' .. repo end
 
 local plugins = {
   { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main',
-    install = function()
-      local treesitter = require'nvim-treesitter'
-      treesitter.setup()
-      treesitter.install(lang.treesitter_parsers)
-    end,
     config = function()
       local treesitter = require'nvim-treesitter'
+      treesitter.install(lang.treesitter_parsers)
       treesitter.setup()
 
       augroup('treesitter_highlighting_enable', function(autocmd)
