@@ -1,5 +1,3 @@
-vim.wo.cursorline = false
-
 -- Fold diffs
 vim.wo.foldmethod = "expr"
 vim.wo.foldexpr = [[getline(v:lnum) == 'JJ: ignore-rest' ? '>1' : getline(v:lnum) =~ '^JJ:' ? 0 : '=']]
