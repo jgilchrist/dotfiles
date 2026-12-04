@@ -13,12 +13,12 @@ local plugins = {
   { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main',
     config = function()
       local treesitter = require'nvim-treesitter'
-      treesitter.install(lang.treesitter_parsers)
+      treesitter.install(lang.treesitter_parsers())
       treesitter.setup()
 
       augroup('treesitter_highlighting_enable', function(autocmd)
         autocmd('FileType', {
-          pattern = lang.treesitter_filetypes,
+          pattern = lang.treesitter_filetypes(),
           callback = function()
             vim.treesitter.start()
             vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
