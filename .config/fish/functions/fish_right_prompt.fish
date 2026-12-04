@@ -13,7 +13,7 @@ function fish_right_prompt
     set -q VIRTUAL_ENV_DISABLE_PROMPT
     or set -g VIRTUAL_ENV_DISABLE_PROMPT true
     set -q VIRTUAL_ENV
-    and set -l venv (string replace -r '.*/' '' -- "$VIRTUAL_ENV")
+    and set -l venv (string replace -r '.*/' '' -- "$VIRTUAL_ENV")' '
 
     echo -n -s $duration $venv (set_color blue) (prompt_pwd --dir-length=3) (set_color normal)
 end
