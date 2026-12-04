@@ -29,7 +29,6 @@ local treesitter = {
   { parser = 'rust' },
   { parser = 'scss' },
   { parser = 'toml' },
-  { parser = 'tsx' },
   { parser = 'typescript' },
   { parser = 'vim' },
   { parser = 'vue' },
