@@ -112,4 +112,4 @@
     autoCorrect = prompt
 
 [include]
-    path = ~/.local/gitconfig
+    path = ~/.git/config/config.local
