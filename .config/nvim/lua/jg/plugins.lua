@@ -84,16 +84,15 @@ local plugins = {
 
   { src = gh 'nvim-mini/mini.operators',
     config = function ()
-      local operators = require('mini.operators')
-      operators.setup({
+      require('mini.operators').setup({
+        exchange = { prefix = 'cx' },
+
+        -- Disable the other operators
         evaluate = { prefix = '' },
         multiply = { prefix = '' },
+        replace = { prefix = '' },
+        sort = { prefix = '' },
       })
-
-      operators.make_mappings(
-        'exchange',
-        { textobject = 'cx', line = 'cxx', selection = 'cx' }
-      )
     end
   },
 
