@@ -1,6 +1,8 @@
 function fish_prompt
+    set -l last_status $status
+
     set -l delimcolor (set_color yellow)
-    test $status -ne 0; and set delimcolor (set_color red)
+    test $last_status -ne 0; and set delimcolor (set_color red)
 
     set -l delim '$'
     fish_is_root_user; and set delim '#'
