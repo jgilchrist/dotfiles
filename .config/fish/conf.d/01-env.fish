@@ -17,7 +17,6 @@ set -gx LESS "--quit-if-one-screen --ignore-case --raw-control-chars --chop-long
 set -gx LESSHISTFILE -
 
 # Tool-specific configuration/aliases {{{
-# This needs to come after .local/env as .local/env may add these tools to the path
 
 set -gx INPUTRC $XDG_CONFIG_HOME/readline/inputrc
 
