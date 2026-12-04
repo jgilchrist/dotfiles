@@ -88,6 +88,19 @@ jj rebase --onto "exactly($1, 1)" --source "roots($1..) & draft()" --simplify-pa
 "diff added token" = { fg = "bright green", bg = "#002200" }
 "diff removed token" = { fg = "bright red", bg = "#330000" }
 
+"graph line0" = "blue"
+"graph line1" = "green"
+"graph line2" = "yellow"
+"graph line3" = "cyan"
+"graph line4" = "magenta"
+"graph line5" = "red"
+"graph line6" = { fg = "blue", bold = true }
+"graph line7" = { fg = "green", bold = true }
+"graph line8" = { fg = "yellow", bold = true }
+"graph line9" = { fg = "cyan", bold = true }
+"graph line10" = { fg = "magenta", bold = true }
+"graph line11" = { fg = "red", bold = true }
+
 [templates]
 git_push_bookmark = 'git_branch_prefix() ++ slugify(description)'
 
