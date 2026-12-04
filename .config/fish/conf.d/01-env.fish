@@ -75,10 +75,6 @@ if type -q volta
     set -gx VOLTA_HOME "$XDG_DATA_HOME"/volta
 end
 
-if type -q units
-    alias units="units --history $XDG_DATA_HOME/units_history"
-end
-
 if type -q uv
     uv generate-shell-completion fish | source
 end
