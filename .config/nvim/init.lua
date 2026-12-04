@@ -165,7 +165,7 @@ augroup('cursorline_follows_focus', function(autocmd)
 end)
 
 -- Use ripgrep for vim's :grep command
-if vim.fn.executable('rg') then
+if vim.fn.executable('rg') == 1 then
   vim.o.grepprg = 'rg --vimgrep --no-heading --smart-case'
 end
 
