@@ -75,7 +75,7 @@ set -euo pipefail
 
 if [ "$#" -ne 1 ]; then
     echo "usage: restack-onto <rev>"
-    exit
+    exit 1
 fi
 
 jj rebase --onto "exactly($1, 1)" --source "roots($1..) & draft()" --simplify-parents
