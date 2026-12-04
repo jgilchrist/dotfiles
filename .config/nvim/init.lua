@@ -189,7 +189,7 @@ vim.cmd.cabbrev('<silent> X :x')
 
 -- Delete and paste without overwriting the paste register
 vim.keymap.set('n', 'x', '"_x')
-vim.keymap.set('x', 'p', '"_dp')
+vim.keymap.set('x', 'p', 'P')
 
 -- When joining lines, keep the cursor in place
 vim.keymap.set('n', 'J', 'mzJ`z')

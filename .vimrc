@@ -105,7 +105,7 @@ cabbrev <silent> X :x
 
 " Delete and paste without overwriting the paste register
 nnoremap x "_x
-xnoremap p "_dp
+xnoremap p P
 
 " When joining lines, keep the cursor in place
 nnoremap J mzJ`z
