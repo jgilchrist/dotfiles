@@ -12,10 +12,16 @@ function M.reload_config()
     end
   end
 
-  dofile(vim.env.MYVIMRC)
-  vim.notify('Reloaded!', vim.log.levels.INFO)
+  local ok, err = pcall(dofile, vim.env.MYVIMRC)
 
   vim.g.jg_config_reloading = nil
+
+  if not ok then
+    vim.notify('Reload failed: ' .. tostring(err), vim.log.levels.ERROR)
+    return
+  end
+
+  vim.notify('Reloaded!', vim.log.levels.INFO)
 end
 
 function M.is_first_load()
