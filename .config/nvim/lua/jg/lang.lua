@@ -13,8 +13,6 @@ local treesitter = {
   { parser = 'css', filetype = false },
   { parser = 'dockerfile', filetype = false },
   { parser = 'html', filetype = false },
-  { parser = 'http', filetype = false },
-  { parser = 'java', filetype = false },
   { parser = 'javascript', filetype = false },
   { parser = 'jjdescription' },
   { parser = 'jsdoc', filetype = false },
