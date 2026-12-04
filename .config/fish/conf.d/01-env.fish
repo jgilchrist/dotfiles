@@ -1,6 +1,6 @@
 set fish_greeting
 
-fish_config theme choose "Tomorrow Night Bright"
+status is-interactive; and fish_config theme choose "Tomorrow Night Bright"
 
 # Set up XDG base dirs
 set -q XDG_CONFIG_HOME; or set -gx XDG_CONFIG_HOME $HOME/.config
@@ -37,7 +37,7 @@ else
     set -gx EDITOR "vim"
 end
 
-if type -q jj
+if status is-interactive; and type -q jj
     COMPLETE=fish jj | source
 
     abbr --add j --position command -- jj 
@@ -75,11 +75,11 @@ if type -q volta
     set -gx VOLTA_HOME "$XDG_DATA_HOME"/volta
 end
 
-if type -q uv
+if status is-interactive; and type -q uv
     uv generate-shell-completion fish | source
 end
 
-if type -q zoxide
+if status is-interactive; and type -q zoxide
     set -x _ZO_ECHO 1
     zoxide init fish --cmd cd | source
 end
