@@ -209,7 +209,7 @@ vim.keymap.set('n', '<c-l>', '<c-w>l')
 vim.keymap.set('n', '-', '<Plug>(nvim-dir-up)')
 
 -- gp selects the last pasted text
-vim.keymap.set('n', 'gp', '`[v`')
+vim.keymap.set('n', 'gp', '`[v`]')
 
 -- <leader> shortcuts for copying/pasting to/from system clipboard
 vim.keymap.set({'n', 'x'}, '<leader>y', '"+y')
