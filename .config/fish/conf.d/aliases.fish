@@ -12,9 +12,6 @@ alias ll="ls -l"
 alias la="ls --almost-all"
 alias lla="ls -l --almost-all"
 
-# Trailing space allows alias expansion in arguments
-alias sudo="sudo "
-
 # vim commands for terminal
 alias :q="exit"
 
