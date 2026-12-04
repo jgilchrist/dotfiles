@@ -4,7 +4,7 @@ local util = require'jg.util'
 local augroup = util.augroup
 
 local treesitter = {
-  { parser = 'bash' },
+  { parser = 'bash', filetype = 'sh' },
   { parser = 'c' },
   { parser = 'c_sharp', filetype = 'cs' },
   { parser = 'cmake' },
