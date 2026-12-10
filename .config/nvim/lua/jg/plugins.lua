@@ -4,7 +4,6 @@ local util = require'jg.util'
 local lang = require'jg.lang'
 local pack = require'jg.pack'
 local augroup = util.augroup
-local is_nightly = util.is_nightly
 
 local function gh(repo) return 'https://github.com/' .. repo end
 local function cb(repo) return 'https://codeberg.org/' .. repo end
@@ -29,25 +28,6 @@ local plugins = {
   },
 
   -- Extensions to vim's language
-  { src = gh 'nvim-mini/mini.extra', disable = is_nightly }, -- Dependency of mini.ai
-  { src = gh 'nvim-mini/mini.ai',
-    disable = is_nightly,
-    config = function()
-      local MiniExtra = require('mini.extra')
-      MiniExtra.setup()
-      local ai = require('mini.ai')
-
-      ai.setup({
-        mappings = { around_last = '', inside_last = '', },
-
-        custom_textobjects = {
-          l = MiniExtra.gen_ai_spec.line(),
-          e = MiniExtra.gen_ai_spec.buffer(),
-        },
-      })
-    end
-  },
-
   { src = gh 'nvim-mini/mini.surround',
     config = function()
       require('mini.surround').setup({
@@ -97,19 +77,6 @@ local plugins = {
   },
 
   -- File management
-  { src = gh 'justinmk/vim-dirvish',
-    disable = is_nightly,
-    config = function()
-      vim.g.dirvish_mode = ':sort | sort ,^.*/,'
-
-      -- Disable Dirvish's C-p and C-n mappings
-      augroup('dirvish_unmap', function(autocmd)
-        autocmd('FileType', { pattern = 'dirvish', command = 'silent! unmap <buffer> <C-p>' })
-        autocmd('FileType', { pattern = 'dirvish', command = 'silent! unmap <buffer> <C-n>' })
-      end)
-    end
-  },
-
   { src = gh 'nvim-mini/mini.pick',
     config = function()
       require('mini.pick').setup()

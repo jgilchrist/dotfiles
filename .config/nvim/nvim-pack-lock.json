@@ -21,14 +21,6 @@
       "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
       "src": "https://github.com/mason-org/mason.nvim"
     },
-    "mini.ai": {
-      "rev": "813d10a43d5d4eda4816e6a27eb6bf6250f75ea8",
-      "src": "https://github.com/nvim-mini/mini.ai"
-    },
-    "mini.extra": {
-      "rev": "4384356a18a230de6f4c930a8fc720085c3fa0df",
-      "src": "https://github.com/nvim-mini/mini.extra"
-    },
     "mini.operators": {
       "rev": "4d4f06fa2147dcbf04dd37b8dd205c61165b8cfd",
       "src": "https://github.com/nvim-mini/mini.operators"
@@ -53,10 +45,6 @@
       "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
-    },
-    "vim-dirvish": {
-      "rev": "a92cb792b0246e757c5c1e86acee054d670a206d",
-      "src": "https://github.com/justinmk/vim-dirvish"
     }
   }
 }

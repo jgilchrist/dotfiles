@@ -13,7 +13,6 @@ require'jg.lang'.setup()
 
 local util = require 'jg.util'
 local augroup = util.augroup
-local is_nightly = util.is_nightly
 
 vim.g.loaded_netrw = 1
 
@@ -147,12 +146,8 @@ augroup('resize_splits', function(autocmd)
 end)
 
 augroup('highlight_yank', function(autocmd)
-  if is_nightly then
-    autocmd('TextYankPost', { callback = function() vim.hl.hl_op { higroup='DiffAdd', timeout=130 } end })
-    autocmd('TextPutPost', { callback = function() vim.hl.hl_op { higroup='DiffAdd', timeout=130 } end })
-  else
-    autocmd('TextYankPost', { callback = function() vim.highlight.on_yank { higroup='DiffAdd', timeout=130 } end })
-  end
+  autocmd('TextYankPost', { callback = function() vim.hl.hl_op { higroup='DiffAdd', timeout=130 } end })
+  autocmd('TextPutPost', { callback = function() vim.hl.hl_op { higroup='DiffAdd', timeout=130 } end })
 end)
 
 augroup('cwindow_after_grep', function(autocmd)
@@ -206,9 +201,7 @@ vim.keymap.set('n', '<c-h>', '<c-w>h')
 vim.keymap.set('n', '<c-l>', '<c-w>l')
 
 -- - switches to the directory viewer
-if is_nightly then
-  vim.keymap.set('n', '-', '<Plug>(nvim-dir-up)')
-end
+vim.keymap.set('n', '-', '<Plug>(nvim-dir-up)')
 
 -- gp selects the last pasted text
 vim.keymap.set('n', 'gp', '`[v`]')
