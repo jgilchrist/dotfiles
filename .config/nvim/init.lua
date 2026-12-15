@@ -89,14 +89,14 @@ vim.o.shiftround = true
 -- Don't set tabstop if we're reloading config, as we might ovewrite
 -- buffer-local values that have been set by after/
 if util.is_first_load() then
-  vim.opt.tabstop = 4
+  vim.o.tabstop = 4
 end
 
 -- Use the tabstop value
-vim.opt.shiftwidth = 0
+vim.o.shiftwidth = 0
 
 -- Use the shiftwidth value
-vim.opt.softtabstop = -1
+vim.o.softtabstop = -1
 
 -- Search
 vim.o.ignorecase = true
