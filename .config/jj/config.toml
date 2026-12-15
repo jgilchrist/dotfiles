@@ -3,7 +3,7 @@ name = "Jonathan Gilchrist"
 email = "jonnygilchrist@gmail.com"
 
 [ui]
-default-command = ["log", "-r", "default()"]
+default-command = ["log", "-r", "current_stack()"]
 diff-editor = ":builtin"
 merge-editor = "vim"
 
@@ -20,10 +20,11 @@ merge-tool-edits-conflict-markers = true
 merge-args = ["$output"]
 
 [revsets]
+log = 'builtin_default() ~ experiment()'
 bookmark-advance-to = 'closest_pushable(@)'
 
 [revset-aliases]
-"default()" = "builtin_default() ~ experiment()"
+"current_stack()" = "@ | reachable(@, mutable()) | heads(immutable() & ::@)"
 
 # `additional_heads()` exists to add refs which should always be show in the log
 # for a particular repo without redefining the entire revset

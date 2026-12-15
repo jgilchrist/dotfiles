@@ -40,7 +40,7 @@ if status is-interactive; and type -q jj
     COMPLETE=fish jj | source
 
     abbr --add j --position command -- jj 
-    abbr --add jjwatch --position command -- "watch --color --no-wrap jj --ignore-working-copy log -r 'default()' --color=always"
+    abbr --add jjwatch --position command -- "watch --color --no-wrap jj --ignore-working-copy log -r 'current_stack()' --color=always"
 end
 
 if type -q dotnet
